@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="SDGDP Web MVP" />
+  <title>Contact — SDGDP</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="logo" aria-hidden="true"></span>
+        <span>SDGDP™</span>
+      </a>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="console.html">Console</a>
+        <a href="manifesto.html">Manifesto</a>
+        <a href="proposal.html">Institution</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+  <span class="badge"><b>Contact</b> Pilot / Partnership</span>
+  <h1 class="h1">Talk to SDGDP</h1>
+  <p class="sub">Static demo contact page. Connect your preferred backend later.</p>
+</section>
+
+<section class="card">
+  <div class="notice small">This MVP is static. Connect Formspree/your backend later to send.</div>
+
+  <label>Your name</label>
+  <input placeholder="Name" />
+
+  <label>Your email</label>
+  <input placeholder="Email" />
+
+  <label>Message</label>
+  <textarea placeholder="What do you want to pilot? (Government / SPC / ESG / Research)"></textarea>
+
+  <div class="toolbar">
+    <a class="btn secondary" href="index.html">Back to Home</a>
+    <button class="btn" type="button" onclick="SDGDPToast('This is a static demo. Connect a form handler to send.');">Send (Demo)</button>
+  </div>
+
+  <hr/>
+  <div class="small">Deploy as a static site (GitHub Pages / Netlify / Vercel).</div>
+</section>
+
+<div class="footer">© SDGDP™</div>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

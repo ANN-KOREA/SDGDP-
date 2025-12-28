@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="SDGDP Web MVP" />
+  <title>SDGDP Console — Disclosure Builder</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="logo" aria-hidden="true"></span>
+        <span>SDGDP™</span>
+      </a>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="console.html">Console</a>
+        <a href="manifesto.html">Manifesto</a>
+        <a href="proposal.html">Institution</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+  <span class="badge"><b>SDGDP Console</b> MVP (Local)</span>
+  <h1 class="h1">Disclosure Builder</h1>
+  <p class="sub">Fill the fields, paste AI outputs, then finalize. Export JSON/TXT or print for submission.</p>
+</section>
+
+<section class="card">
+  <form id="sdgdpForm" onsubmit="return false;">
+    <div class="form-grid">
+      <div>
+        <label for="project">Project / Report Title</label>
+        <input id="project" placeholder="e.g., SPC Quarterly Disclosure – Q4" />
+      </div>
+      <div>
+        <label for="month">Month (YYYY-MM)</label>
+        <input id="month" class="mono" placeholder="e.g., 2025-12" />
+      </div>
+      <div>
+        <label for="domain">Domain</label>
+        <select id="domain">
+          <option value="">Select…</option>
+          <option>Government / Public Sector</option>
+          <option>SPC / CSES / ESG</option>
+          <option>Research / Education</option>
+          <option>Product / Platform</option>
+          <option>IP / Copyright</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="responsible">Responsible Human (Name)</label>
+        <input id="responsible" placeholder="e.g., Ann Geu-Hwan" />
+      </div>
+    </div>
+
+    <hr/>
+
+    <label for="question">1) Question (What am I responsible for?)</label>
+    <textarea id="question" placeholder="Write the core question."></textarea>
+
+    <label for="scope">2) Scope / Assumptions</label>
+    <textarea id="scope" placeholder="Define boundaries, assumptions, and what is NOT claimed."></textarea>
+
+    <label for="criteria">3) Selection Criteria</label>
+    <textarea id="criteria" placeholder="What criteria will you use to accept/reject AI outputs?"></textarea>
+
+    <hr/>
+
+    <div class="split">
+      <div>
+        <label for="out_chatgpt">4-A) ChatGPT Output (paste)</label>
+        <textarea id="out_chatgpt" class="mono" placeholder="Paste output from ChatGPT here."></textarea>
+      </div>
+      <div>
+        <label for="out_aistudio">4-B) Google AI Studio Output (paste)</label>
+        <textarea id="out_aistudio" class="mono" placeholder="Paste output from Google AI Studio here."></textarea>
+      </div>
+    </div>
+
+    <label for="out_notebooklm">4-C) NotebookLM Notes / Evidence Summary (optional)</label>
+    <textarea id="out_notebooklm" class="mono" placeholder="Paste key notes, evidence links, or Book summary here."></textarea>
+
+    <hr/>
+
+    <label for="decision">5) Human Decision Gate (Accept/Reject/Defer + Rationale)</label>
+    <textarea id="decision" placeholder="Example: Accepted A + B, rejected C due to unverifiable claim, deferred D pending evidence."></textarea>
+
+    <label for="limitations">6) Limitations / Risks (mandatory)</label>
+    <textarea id="limitations" placeholder="List limitations, risks, uncertainty, and what you cannot guarantee."></textarea>
+
+    <div class="toolbar">
+      <button class="btn secondary" id="exportJson" type="button">Export JSON</button>
+      <button class="btn secondary" id="exportTxt" type="button">Export TXT</button>
+      <button class="btn secondary" id="printBtn" type="button">Print</button>
+      <button class="btn secondary" id="clearBtn" type="button">Clear Draft</button>
+    </div>
+
+    <hr/>
+
+    <div class="notice small">
+      <label style="margin-top:0">
+        <input type="checkbox" id="takeResponsibility" />
+        I acknowledge that I am the responsible human for this disclosure.
+      </label>
+      <button class="btn" id="finalizeBtn" type="button">I Take Responsibility (Finalize)</button>
+      <div class="small" style="margin-top:8px">
+        Finalize stores an immutable snapshot in your browser (<span class="mono">localStorage: sdgdpFinal</span>).
+      </div>
+    </div>
+  </form>
+</section>
+
+<div class="footer">
+  Tip: Export TXT for submission and attach JSON as an audit artifact.
+</div>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
